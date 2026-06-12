@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "P": {
+      "item": "minecraft:bamboo_planks"
+    },
+    "S": {
+      "item": "minecraft:bamboo_slab"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "BCB",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "book_my_my:bamboo_modular_bookshelf"
+  }
+}

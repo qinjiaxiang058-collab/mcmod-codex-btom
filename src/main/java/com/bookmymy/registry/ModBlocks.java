@@ -1,0 +1,59 @@
+package com.bookmymy.registry;
+
+import com.bookmymy.BookMyMy;
+import com.bookmymy.world.level.block.ModularBookshelfBlock;
+import com.bookmymy.world.level.block.ModularBookshelfWoodVariant;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public final class ModBlocks {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(BookMyMy.MOD_ID);
+
+    public static final Map<String, DeferredBlock<ModularBookshelfBlock>> MODULAR_BOOKSHELVES = registerModularBookshelves();
+    public static final DeferredBlock<ModularBookshelfBlock> MODULAR_BOOKSHELF = MODULAR_BOOKSHELVES.get("oak");
+
+    private ModBlocks() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        BLOCKS.register(modEventBus);
+    }
+
+    public static Collection<DeferredBlock<ModularBookshelfBlock>> modularBookshelvesInOrder() {
+        return MODULAR_BOOKSHELVES.values();
+    }
+
+    public static Block[] modularBookshelfBlocks() {
+        return MODULAR_BOOKSHELVES.values().stream()
+                .map(DeferredBlock::get)
+                .toArray(Block[]::new);
+    }
+
+    public static boolean isModularBookshelf(Block block) {
+        return block instanceof ModularBookshelfBlock;
+    }
+
+    private static Map<String, DeferredBlock<ModularBookshelfBlock>> registerModularBookshelves() {
+        Map<String, DeferredBlock<ModularBookshelfBlock>> blocks = new LinkedHashMap<>();
+        for (ModularBookshelfWoodVariant variant : ModularBookshelfWoodVariant.VALUES) {
+            blocks.put(variant.id(), BLOCKS.register(
+                    variant.blockId(),
+                    () -> new ModularBookshelfBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.WOOD)
+                            .strength(1.5F)
+                            .sound(SoundType.WOOD))
+            ));
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+}

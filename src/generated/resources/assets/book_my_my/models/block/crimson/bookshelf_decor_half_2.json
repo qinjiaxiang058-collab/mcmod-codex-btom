@@ -1,0 +1,235 @@
+{
+  "parent": "block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#map"
+        },
+        "east": {
+          "texture": "#map"
+        },
+        "north": {
+          "texture": "#map"
+        },
+        "south": {
+          "texture": "#map"
+        },
+        "up": {
+          "texture": "#map"
+        },
+        "west": {
+          "texture": "#map"
+        }
+      },
+      "from": [
+        3,
+        2,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#books"
+        },
+        "east": {
+          "texture": "#books"
+        },
+        "north": {
+          "texture": "#books"
+        },
+        "south": {
+          "texture": "#books"
+        },
+        "up": {
+          "texture": "#books"
+        },
+        "west": {
+          "texture": "#books"
+        }
+      },
+      "from": [
+        7,
+        2,
+        2
+      ],
+      "to": [
+        8,
+        8,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#books"
+        },
+        "east": {
+          "texture": "#books"
+        },
+        "north": {
+          "texture": "#books"
+        },
+        "south": {
+          "texture": "#books"
+        },
+        "up": {
+          "texture": "#books"
+        },
+        "west": {
+          "texture": "#books"
+        }
+      },
+      "from": [
+        9,
+        2,
+        2
+      ],
+      "to": [
+        10,
+        7,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#books"
+        },
+        "east": {
+          "texture": "#books"
+        },
+        "north": {
+          "texture": "#books"
+        },
+        "south": {
+          "texture": "#books"
+        },
+        "up": {
+          "texture": "#books"
+        },
+        "west": {
+          "texture": "#books"
+        }
+      },
+      "from": [
+        11,
+        2,
+        2
+      ],
+      "to": [
+        12,
+        8,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#books"
+        },
+        "east": {
+          "texture": "#books"
+        },
+        "north": {
+          "texture": "#books"
+        },
+        "south": {
+          "texture": "#books"
+        },
+        "up": {
+          "texture": "#books"
+        },
+        "west": {
+          "texture": "#books"
+        }
+      },
+      "from": [
+        3,
+        9,
+        2
+      ],
+      "to": [
+        4,
+        15,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#books"
+        },
+        "east": {
+          "texture": "#books"
+        },
+        "north": {
+          "texture": "#books"
+        },
+        "south": {
+          "texture": "#books"
+        },
+        "up": {
+          "texture": "#books"
+        },
+        "west": {
+          "texture": "#books"
+        }
+      },
+      "from": [
+        5,
+        9,
+        2
+      ],
+      "to": [
+        6,
+        13,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#map"
+        },
+        "east": {
+          "texture": "#map"
+        },
+        "north": {
+          "texture": "#map"
+        },
+        "south": {
+          "texture": "#map"
+        },
+        "up": {
+          "texture": "#map"
+        },
+        "west": {
+          "texture": "#map"
+        }
+      },
+      "from": [
+        9,
+        10,
+        2
+      ],
+      "to": [
+        13,
+        11,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "books": "minecraft:block/bookshelf",
+    "map": "minecraft:block/stripped_birch_log",
+    "particle": "minecraft:block/crimson_planks",
+    "wood": "minecraft:block/crimson_planks"
+  }
+}

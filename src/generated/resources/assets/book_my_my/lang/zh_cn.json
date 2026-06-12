@@ -1,0 +1,15 @@
+{
+  "block.book_my_my.acacia_modular_bookshelf": "金合欢木模块化书架",
+  "block.book_my_my.bamboo_modular_bookshelf": "竹模块化书架",
+  "block.book_my_my.birch_modular_bookshelf": "白桦木模块化书架",
+  "block.book_my_my.cherry_modular_bookshelf": "樱花木模块化书架",
+  "block.book_my_my.crimson_modular_bookshelf": "绯红模块化书架",
+  "block.book_my_my.dark_oak_modular_bookshelf": "深色橡木模块化书架",
+  "block.book_my_my.jungle_modular_bookshelf": "丛林木模块化书架",
+  "block.book_my_my.mangrove_modular_bookshelf": "红树木模块化书架",
+  "block.book_my_my.modular_bookshelf": "橡木模块化书架",
+  "block.book_my_my.spruce_modular_bookshelf": "云杉木模块化书架",
+  "block.book_my_my.warped_modular_bookshelf": "诡异模块化书架",
+  "container.book_my_my.modular_bookshelf": "模块化书架",
+  "itemGroup.book_my_my": "Book My My"
+}
