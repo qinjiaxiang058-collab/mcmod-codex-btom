@@ -2,7 +2,7 @@ package com.bookmymy.registry;
 
 import com.bookmymy.BookMyMy;
 import com.bookmymy.world.level.block.ModularBookshelfBlock;
-import com.bookmymy.world.level.block.ModularBookshelfWoodVariant;
+import com.bookmymy.world.level.block.ModularBookshelfVariant;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -45,15 +45,23 @@ public final class ModBlocks {
 
     private static Map<String, DeferredBlock<ModularBookshelfBlock>> registerModularBookshelves() {
         Map<String, DeferredBlock<ModularBookshelfBlock>> blocks = new LinkedHashMap<>();
-        for (ModularBookshelfWoodVariant variant : ModularBookshelfWoodVariant.VALUES) {
+        for (ModularBookshelfVariant variant : ModularBookshelfVariant.VALUES) {
             blocks.put(variant.id(), BLOCKS.register(
                     variant.blockId(),
-                    () -> new ModularBookshelfBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.WOOD)
-                            .strength(1.5F)
-                            .sound(SoundType.WOOD))
+                    () -> new ModularBookshelfBlock(properties(variant))
             ));
         }
         return Collections.unmodifiableMap(blocks);
+    }
+
+    private static BlockBehaviour.Properties properties(ModularBookshelfVariant variant) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                .mapColor(variant.glassLike() ? MapColor.NONE : MapColor.WOOD)
+                .strength(variant.glassLike() ? 0.3F : 1.5F)
+                .sound(variant.glassLike() ? SoundType.GLASS : SoundType.WOOD);
+        if (variant.glassLike()) {
+            properties = properties.noOcclusion();
+        }
+        return properties;
     }
 }

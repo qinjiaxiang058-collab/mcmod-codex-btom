@@ -1,0 +1,10 @@
+{
+  "parent": "block/block",
+  "elements": [],
+  "textures": {
+    "books": "minecraft:block/bookshelf",
+    "map": "minecraft:block/stripped_birch_log",
+    "particle": "minecraft:block/red_stained_glass",
+    "wood": "minecraft:block/red_stained_glass"
+  }
+}

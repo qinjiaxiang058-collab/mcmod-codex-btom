@@ -1,7 +1,7 @@
 package com.bookmymy.registry;
 
 import com.bookmymy.BookMyMy;
-import com.bookmymy.world.level.block.ModularBookshelfWoodVariant;
+import com.bookmymy.world.level.block.ModularBookshelfVariant;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -32,7 +32,7 @@ public final class ModItems {
 
     private static Map<String, DeferredItem<BlockItem>> registerModularBookshelves() {
         Map<String, DeferredItem<BlockItem>> items = new LinkedHashMap<>();
-        for (ModularBookshelfWoodVariant variant : ModularBookshelfWoodVariant.VALUES) {
+        for (ModularBookshelfVariant variant : ModularBookshelfVariant.VALUES) {
             items.put(variant.id(), ITEMS.registerSimpleBlockItem(
                     variant.blockId(),
                     ModBlocks.MODULAR_BOOKSHELVES.get(variant.id()),

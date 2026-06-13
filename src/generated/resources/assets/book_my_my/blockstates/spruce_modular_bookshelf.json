@@ -2,15 +2,91 @@
   "multipart": [
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_back"
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf"
       },
       "when": {
+        "connect_left": "false",
+        "connect_right": "false",
         "facing": "north"
       }
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_middle_shelf"
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left"
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_right"
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left_right"
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_right"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left_right"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_back"
       },
       "when": {
         "facing": "north"
@@ -44,26 +120,107 @@
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_bottom"
-      },
-      "when": {
-        "connect_down": "false",
-        "facing": "north"
-      }
-    },
-    {
-      "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_back",
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf",
         "uvlock": true,
         "y": 90
       },
       "when": {
+        "connect_left": "false",
+        "connect_right": "false",
         "facing": "east"
       }
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_middle_shelf",
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_back",
         "uvlock": true,
         "y": 90
       },
@@ -105,28 +262,107 @@
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_bottom",
-        "uvlock": true,
-        "y": 90
-      },
-      "when": {
-        "connect_down": "false",
-        "facing": "east"
-      }
-    },
-    {
-      "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_back",
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf",
         "uvlock": true,
         "y": 180
       },
       "when": {
+        "connect_left": "false",
+        "connect_right": "false",
         "facing": "south"
       }
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_middle_shelf",
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_back",
         "uvlock": true,
         "y": 180
       },
@@ -168,28 +404,107 @@
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_bottom",
-        "uvlock": true,
-        "y": 180
-      },
-      "when": {
-        "connect_down": "false",
-        "facing": "south"
-      }
-    },
-    {
-      "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_back",
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf",
         "uvlock": true,
         "y": 270
       },
       "when": {
+        "connect_left": "false",
+        "connect_right": "false",
         "facing": "west"
       }
     },
     {
       "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_middle_shelf",
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_middle_shelf_connected_left_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_bottom_connected_left_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/spruce/bookshelf_back",
         "uvlock": true,
         "y": 270
       },
@@ -226,17 +541,6 @@
         "y": 270
       },
       "when": {
-        "facing": "west"
-      }
-    },
-    {
-      "apply": {
-        "model": "book_my_my:block/spruce/bookshelf_bottom",
-        "uvlock": true,
-        "y": 270
-      },
-      "when": {
-        "connect_down": "false",
         "facing": "west"
       }
     },

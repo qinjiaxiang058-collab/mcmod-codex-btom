@@ -1,6 +1,8 @@
 # Book My My Build Variants
 
 This directory contains NeoForge-version-labeled builds of the same Minecraft 1.21.1 mod source.
+Current content includes 29 modular bookshelf variants: 11 wood variants, normal glass, all 16 stained glass colors, and tinted glass.
+Glass variants use the same Blockbench-derived frame geometry as wood variants; generated models bind the frame texture key to the matching vanilla glass texture and keep book/map decor on the normal render layer.
 
 ## Files
 

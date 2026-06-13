@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "P": {
+      "item": "minecraft:tinted_glass"
+    },
+    "S": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "BCB",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "book_my_my:tinted_glass_modular_bookshelf"
+  }
+}

@@ -1,0 +1,1100 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf"
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left"
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_right"
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left_right"
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_right"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left_right"
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_back"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_left_side"
+      },
+      "when": {
+        "connect_left": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_right_side"
+      },
+      "when": {
+        "connect_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_top"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left_right",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_back",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_left_side",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_left": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_right_side",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "connect_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_top",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left_right",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_back",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_left_side",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_left": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_right_side",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "connect_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_top",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_middle_shelf_connected_left_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "false",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_bottom_connected_left_right",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_down": "false",
+        "connect_left": "true",
+        "connect_right": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_back",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_left_side",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_left": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_right_side",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "connect_right": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_top",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "0",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "0",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "0",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_0"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "1",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_1"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "1",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_2"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "1",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_0"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "2",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_1"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "2",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_2"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "2",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_0"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "3",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_1"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "3",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_2"
+      },
+      "when": {
+        "facing": "north",
+        "fill_stage": "3",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "0",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "0",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "0",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_0",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "1",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "1",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "1",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_0",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "2",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "2",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "2",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_0",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "3",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "3",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill_stage": "3",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "0",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "0",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "0",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_0",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "1",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "1",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "1",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_0",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "2",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "2",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "2",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_0",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "3",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "3",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "fill_stage": "3",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "0",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "0",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_empty",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "0",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_0",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "1",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "1",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_sparse_2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "1",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_0",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "2",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "2",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_half_2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "2",
+        "visual_variant": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_0",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "3",
+        "visual_variant": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "3",
+        "visual_variant": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "book_my_my:block/magenta_stained_glass/bookshelf_decor_full_2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "fill_stage": "3",
+        "visual_variant": "2"
+      }
+    }
+  ]
+}

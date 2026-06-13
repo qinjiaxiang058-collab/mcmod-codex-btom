@@ -83,7 +83,7 @@ public final class ModularBookshelfGameTests {
         helper.assertBlockProperty(center.north(), ModularBookshelfBlock.CONNECT_RIGHT, false);
 
         BlockPos mixedCenter = new BlockPos(1, 1, 4);
-        helper.setBlock(mixedCenter, bookshelfState("spruce", Direction.NORTH));
+        helper.setBlock(mixedCenter, bookshelfState("white_stained_glass", Direction.NORTH));
         helper.setBlock(mixedCenter.east(), northShelf);
         helper.assertBlockProperty(mixedCenter, ModularBookshelfBlock.CONNECT_RIGHT, false);
         helper.assertBlockProperty(mixedCenter.east(), ModularBookshelfBlock.CONNECT_LEFT, false);
@@ -94,7 +94,7 @@ public final class ModularBookshelfGameTests {
     @GameTest(template = EMPTY_TEMPLATE, timeoutTicks = 40)
     public static void quickMoveRespectsBookshelfStorageTag(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 2);
-        helper.setBlock(pos, bookshelfState("spruce", Direction.NORTH));
+        helper.setBlock(pos, bookshelfState("glass", Direction.NORTH));
         ModularBookshelfBlockEntity bookshelf = helper.getBlockEntity(pos);
         ServerPlayer player = helper.makeMockServerPlayerInLevel();
         player.getInventory().clearContent();

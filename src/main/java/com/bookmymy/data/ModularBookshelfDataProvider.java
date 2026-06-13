@@ -1,7 +1,7 @@
 package com.bookmymy.data;
 
 import com.bookmymy.BookMyMy;
-import com.bookmymy.world.level.block.ModularBookshelfWoodVariant;
+import com.bookmymy.world.level.block.ModularBookshelfVariant;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -27,7 +27,7 @@ public class ModularBookshelfDataProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cachedOutput) {
         List<CompletableFuture<?>> futures = new ArrayList<>();
 
-        for (ModularBookshelfWoodVariant variant : ModularBookshelfWoodVariant.VALUES) {
+        for (ModularBookshelfVariant variant : ModularBookshelfVariant.VALUES) {
             write(futures, cachedOutput, assetPath("blockstates/" + variant.blockId() + ".json"), blockstate(variant));
             write(futures, cachedOutput, assetPath("models/item/" + variant.blockId() + ".json"), itemModel(variant));
             structureModels(variant).forEach((name, model) -> write(futures, cachedOutput, assetPath("models/block/" + variant.id() + "/" + name + ".json"), model));
@@ -59,28 +59,26 @@ public class ModularBookshelfDataProvider implements DataProvider {
         return this.output.getOutputFolder().resolve("data").resolve(BookMyMy.MOD_ID).resolve(relativePath);
     }
 
-    private static JsonObject blockstate(ModularBookshelfWoodVariant variant) {
+    private static JsonObject blockstate(ModularBookshelfVariant variant) {
         JsonObject root = new JsonObject();
         JsonArray multipart = new JsonArray();
         String[] facings = {"north", "east", "south", "west"};
         String[] baseParts = {
                 "bookshelf_back",
-                "bookshelf_middle_shelf",
                 "bookshelf_left_side",
                 "bookshelf_right_side",
-                "bookshelf_top",
-                "bookshelf_bottom"
+                "bookshelf_top"
         };
 
         for (String facing : facings) {
+            addHorizontalConnectionCases(multipart, variant, facing, "bookshelf_middle_shelf", false);
+            addHorizontalConnectionCases(multipart, variant, facing, "bookshelf_bottom", true);
             for (String part : baseParts) {
                 JsonObject when = property("facing", facing);
                 if (part.equals("bookshelf_left_side")) {
                     when.addProperty("connect_left", "false");
                 } else if (part.equals("bookshelf_right_side")) {
                     when.addProperty("connect_right", "false");
-                } else if (part.equals("bookshelf_bottom")) {
-                    when.addProperty("connect_down", "false");
                 }
                 multipart.add(part(when, apply("block/" + variant.id() + "/" + part, rotationY(facing))));
             }
@@ -103,54 +101,77 @@ public class ModularBookshelfDataProvider implements DataProvider {
         return root;
     }
 
-    private static void addDecorCases(JsonArray multipart, ModularBookshelfWoodVariant woodVariant, String facing, int rotation, String stage, String stageName) {
+    private static void addHorizontalConnectionCases(JsonArray multipart, ModularBookshelfVariant variant, String facing, String modelBaseName, boolean requireNoDownConnection) {
+        addHorizontalConnectionCase(multipart, variant, facing, "false", "false", modelBaseName, requireNoDownConnection);
+        addHorizontalConnectionCase(multipart, variant, facing, "true", "false", modelBaseName + "_connected_left", requireNoDownConnection);
+        addHorizontalConnectionCase(multipart, variant, facing, "false", "true", modelBaseName + "_connected_right", requireNoDownConnection);
+        addHorizontalConnectionCase(multipart, variant, facing, "true", "true", modelBaseName + "_connected_left_right", requireNoDownConnection);
+    }
+
+    private static void addHorizontalConnectionCase(JsonArray multipart, ModularBookshelfVariant variant, String facing, String connectLeft, String connectRight, String modelName, boolean requireNoDownConnection) {
+        JsonObject when = property("facing", facing);
+        when.addProperty("connect_left", connectLeft);
+        when.addProperty("connect_right", connectRight);
+        if (requireNoDownConnection) {
+            when.addProperty("connect_down", "false");
+        }
+        multipart.add(part(when, apply("block/" + variant.id() + "/" + modelName, rotationY(facing))));
+    }
+
+    private static void addDecorCases(JsonArray multipart, ModularBookshelfVariant materialVariant, String facing, int rotation, String stage, String stageName) {
         for (int variant = 0; variant < 3; variant++) {
             JsonObject when = property("facing", facing);
             when.addProperty("fill_stage", stage);
             when.addProperty("visual_variant", Integer.toString(variant));
-            multipart.add(part(when, apply("block/" + variantPath(woodVariant, "bookshelf_decor_" + stageName + "_" + variant), rotation)));
+            multipart.add(part(when, apply("block/" + variantPath(materialVariant, "bookshelf_decor_" + stageName + "_" + variant), rotation)));
         }
     }
 
-    private static JsonObject itemModel(ModularBookshelfWoodVariant variant) {
+    private static JsonObject itemModel(ModularBookshelfVariant variant) {
         JsonObject root = new JsonObject();
         root.addProperty("parent", BookMyMy.MOD_ID + ":block/" + variantPath(variant, "modular_bookshelf_empty"));
         return root;
     }
 
-    private static String variantPath(ModularBookshelfWoodVariant variant, String modelName) {
+    private static String variantPath(ModularBookshelfVariant variant, String modelName) {
         return variant.id() + "/" + modelName;
     }
 
-    private static java.util.Map<String, JsonObject> structureModels(ModularBookshelfWoodVariant variant) {
+    private static java.util.Map<String, JsonObject> structureModels(ModularBookshelfVariant variant) {
         java.util.Map<String, JsonObject> models = new java.util.LinkedHashMap<>();
-        models.put("bookshelf_back", model(variant, elements(element(0, 0, 15, 16, 16, 16, "wood"))));
-        models.put("bookshelf_middle_shelf", model(variant, elements(element(0, 7, 1, 16, 9, 15, "wood"))));
-        models.put("bookshelf_left_side", model(variant, elements(element(0, 0, 0, 2, 16, 16, "wood"))));
-        models.put("bookshelf_right_side", model(variant, elements(element(14, 0, 0, 16, 16, 16, "wood"))));
-        models.put("bookshelf_top", model(variant, elements(element(0, 14, 0, 16, 16, 16, "wood"))));
-        models.put("bookshelf_bottom", model(variant, elements(element(0, 0, 0, 16, 2, 16, "wood"))));
+        models.put("bookshelf_back", frameModel(variant, elements(element(0, 0, 15, 16, 14, 16, "wood"))));
+        models.put("bookshelf_middle_shelf", frameModel(variant, elements(element(1, 7, 1, 15, 9, 15, "wood"))));
+        models.put("bookshelf_middle_shelf_connected_left", frameModel(variant, elements(element(0, 7, 1, 15, 9, 15, "wood"))));
+        models.put("bookshelf_middle_shelf_connected_right", frameModel(variant, elements(element(1, 7, 1, 16, 9, 15, "wood"))));
+        models.put("bookshelf_middle_shelf_connected_left_right", frameModel(variant, elements(element(0, 7, 1, 16, 9, 15, "wood"))));
+        models.put("bookshelf_left_side", frameModel(variant, elements(element(0, 0, 0, 2, 14, 15, "wood"))));
+        models.put("bookshelf_right_side", frameModel(variant, elements(element(14, 0, 0, 16, 14, 15, "wood"))));
+        models.put("bookshelf_top", frameModel(variant, elements(element(0, 14, 0, 16, 16, 16, "wood"))));
+        models.put("bookshelf_bottom", frameModel(variant, elements(element(2, 0, 0, 14, 2, 15, "wood"))));
+        models.put("bookshelf_bottom_connected_left", frameModel(variant, elements(element(0, 0, 0, 14, 2, 15, "wood"))));
+        models.put("bookshelf_bottom_connected_right", frameModel(variant, elements(element(2, 0, 0, 16, 2, 15, "wood"))));
+        models.put("bookshelf_bottom_connected_left_right", frameModel(variant, elements(element(0, 0, 0, 16, 2, 15, "wood"))));
 
         JsonArray emptyElements = elements(
-                element(0, 0, 15, 16, 16, 16, "wood"),
-                element(0, 7, 1, 16, 9, 15, "wood"),
-                element(0, 0, 0, 2, 16, 16, "wood"),
-                element(14, 0, 0, 16, 16, 16, "wood"),
+                element(0, 0, 15, 16, 14, 16, "wood"),
+                element(1, 7, 1, 15, 9, 15, "wood"),
+                element(0, 0, 0, 2, 14, 15, "wood"),
+                element(14, 0, 0, 16, 14, 15, "wood"),
                 element(0, 14, 0, 16, 16, 16, "wood"),
-                element(0, 0, 0, 16, 2, 16, "wood")
+                element(2, 0, 0, 14, 2, 15, "wood")
         );
-        models.put("modular_bookshelf_empty", model(variant, emptyElements));
+        models.put("modular_bookshelf_empty", frameModel(variant, emptyElements));
         return models;
     }
 
-    private static java.util.Map<String, JsonObject> decorModels(ModularBookshelfWoodVariant variant) {
+    private static java.util.Map<String, JsonObject> decorModels(ModularBookshelfVariant variant) {
         java.util.Map<String, JsonObject> models = new java.util.LinkedHashMap<>();
-        models.put("bookshelf_decor_empty", model(variant, elements()));
+        models.put("bookshelf_decor_empty", decorModel(variant, elements()));
 
         for (int visualVariant = 0; visualVariant < 3; visualVariant++) {
-            models.put("bookshelf_decor_sparse_" + visualVariant, model(variant, sparseElements(visualVariant)));
-            models.put("bookshelf_decor_half_" + visualVariant, model(variant, halfElements(visualVariant)));
-            models.put("bookshelf_decor_full_" + visualVariant, model(variant, fullElements(visualVariant)));
+            models.put("bookshelf_decor_sparse_" + visualVariant, decorModel(variant, sparseElements(visualVariant)));
+            models.put("bookshelf_decor_half_" + visualVariant, decorModel(variant, halfElements(visualVariant)));
+            models.put("bookshelf_decor_full_" + visualVariant, decorModel(variant, fullElements(visualVariant)));
         }
         return models;
     }
@@ -266,7 +287,7 @@ public class ModularBookshelfDataProvider implements DataProvider {
         return root;
     }
 
-    private static JsonObject lootTable(ModularBookshelfWoodVariant variant) {
+    private static JsonObject lootTable(ModularBookshelfVariant variant) {
         JsonObject root = new JsonObject();
         root.addProperty("type", "minecraft:block");
         JsonArray pools = new JsonArray();
@@ -288,7 +309,7 @@ public class ModularBookshelfDataProvider implements DataProvider {
         return root;
     }
 
-    private static JsonObject recipe(ModularBookshelfWoodVariant variant) {
+    private static JsonObject recipe(ModularBookshelfVariant variant) {
         JsonObject root = new JsonObject();
         root.addProperty("type", "minecraft:crafting_shaped");
         JsonArray pattern = new JsonArray();
@@ -298,10 +319,10 @@ public class ModularBookshelfDataProvider implements DataProvider {
         root.add("pattern", pattern);
 
         JsonObject key = new JsonObject();
-        key.add("P", itemIngredient(variant.planksItem()));
+        key.add("P", itemIngredient(variant.primaryIngredient()));
         key.add("B", itemIngredient("minecraft:book"));
         key.add("C", itemIngredient("minecraft:chest"));
-        key.add("S", itemIngredient(variant.slabItem()));
+        key.add("S", itemIngredient(variant.secondaryIngredient()));
         root.add("key", key);
 
         JsonObject result = new JsonObject();
@@ -313,7 +334,7 @@ public class ModularBookshelfDataProvider implements DataProvider {
 
     private static JsonObject enUsLang() {
         JsonObject root = new JsonObject();
-        for (ModularBookshelfWoodVariant variant : ModularBookshelfWoodVariant.VALUES) {
+        for (ModularBookshelfVariant variant : ModularBookshelfVariant.VALUES) {
             root.addProperty("block.book_my_my." + variant.blockId(), variant.englishBlockName());
         }
         root.addProperty("container.book_my_my.modular_bookshelf", "Modular Bookshelf");
@@ -323,7 +344,7 @@ public class ModularBookshelfDataProvider implements DataProvider {
 
     private static JsonObject zhCnLang() {
         JsonObject root = new JsonObject();
-        for (ModularBookshelfWoodVariant variant : ModularBookshelfWoodVariant.VALUES) {
+        for (ModularBookshelfVariant variant : ModularBookshelfVariant.VALUES) {
             root.addProperty("block.book_my_my." + variant.blockId(), variant.chineseBlockName());
         }
         root.addProperty("container.book_my_my.modular_bookshelf", "\u6a21\u5757\u5316\u4e66\u67b6");
@@ -337,12 +358,23 @@ public class ModularBookshelfDataProvider implements DataProvider {
         return object;
     }
 
-    private static JsonObject model(ModularBookshelfWoodVariant variant, JsonArray elements) {
+    private static JsonObject frameModel(ModularBookshelfVariant variant, JsonArray elements) {
+        return model(variant, elements, variant.hasRenderType());
+    }
+
+    private static JsonObject decorModel(ModularBookshelfVariant variant, JsonArray elements) {
+        return model(variant, elements, false);
+    }
+
+    private static JsonObject model(ModularBookshelfVariant variant, JsonArray elements, boolean translucent) {
         JsonObject root = new JsonObject();
         root.addProperty("parent", "block/block");
+        if (translucent) {
+            root.addProperty("render_type", variant.renderType());
+        }
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", variant.woodTexture());
-        textures.addProperty("wood", variant.woodTexture());
+        textures.addProperty("particle", variant.frameTexture());
+        textures.addProperty("wood", variant.frameTexture());
         textures.addProperty("books", "minecraft:block/bookshelf");
         textures.addProperty("map", "minecraft:block/stripped_birch_log");
         root.add("textures", textures);
@@ -371,6 +403,10 @@ public class ModularBookshelfDataProvider implements DataProvider {
     }
 
     private static JsonObject element(int fromX, int fromY, int fromZ, int toX, int toY, int toZ, String texture) {
+        return elementWithFaces(fromX, fromY, fromZ, toX, toY, toZ, texture, "down", "up", "north", "south", "west", "east");
+    }
+
+    private static JsonObject elementWithFaces(int fromX, int fromY, int fromZ, int toX, int toY, int toZ, String texture, String... sides) {
         JsonObject object = new JsonObject();
         JsonArray from = new JsonArray();
         from.add(fromX);
@@ -385,7 +421,7 @@ public class ModularBookshelfDataProvider implements DataProvider {
         object.add("to", to);
 
         JsonObject faces = new JsonObject();
-        for (String side : new String[]{"down", "up", "north", "south", "west", "east"}) {
+        for (String side : sides) {
             JsonObject face = new JsonObject();
             face.addProperty("texture", "#" + texture);
             faces.add(side, face);
